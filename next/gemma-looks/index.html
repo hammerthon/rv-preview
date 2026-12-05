@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="/next/mark.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemma Avatar Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --peri:#9DACE3; --navy:#222A62; --ink:#090C1E; --lilac:#C2B0F8;
+  --lilac-50:#F4F0FF; --lilac-100:#E9E2FF; --muted:#5A6191;
+  --glass:rgba(255,255,255,.58); --glass-line:rgba(255,255,255,.9);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--navy);
+  background:
+    radial-gradient(900px 520px at 8% -6%, rgba(157,172,227,.45), transparent 62%),
+    radial-gradient(820px 560px at 96% 2%, rgba(194,176,248,.55), transparent 60%),
+    radial-gradient(700px 500px at 50% 62%, rgba(233,226,255,.7), transparent 70%),
+    linear-gradient(180deg,#EEE8FF 0%,#F7F4FF 46%,#FFFFFF 100%);
+  min-height:100vh;
+}
+.wrap{max-width:1260px;margin:0 auto;padding:48px 40px 56px}
+.top{display:grid;gap:14px;margin-bottom:34px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.02em}
+.brand svg{width:26px;height:26px}
+.eyebrow{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(255,255,255,.7);border:1px solid var(--glass-line);padding:7px 14px;border-radius:999px;color:#4A5290}
+h1{font-size:44px;line-height:1.08;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8E78E6,#9DACE3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:760px;font-size:16px;line-height:1.6;color:var(--muted);font-weight:500}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.card{
+  position:relative;display:grid;gap:18px;padding:26px;border-radius:28px;
+  background:var(--glass);border:1px solid var(--glass-line);
+  box-shadow:0 24px 60px -28px rgba(34,42,98,.35),0 2px 6px rgba(34,42,98,.05),inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.card-head{display:flex;gap:16px;align-items:flex-start}
+.num{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;
+  background:var(--navy);color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em}
+h2{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.persona{margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--muted);font-weight:500}
+
+.stage{position:relative;display:grid;place-items:center;height:288px;border-radius:22px;
+  background:radial-gradient(260px 200px at 50% 45%,rgba(255,255,255,.95),rgba(244,240,255,.6) 60%,rgba(233,226,255,.35));
+  border:1px solid rgba(255,255,255,.85)}
+.size{position:absolute;right:14px;bottom:12px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#7D84B3;
+  background:rgba(255,255,255,.75);padding:4px 9px;border-radius:999px}
+.gm svg{display:block;width:100%;height:100%;overflow:visible}
+.gm-240{width:240px;height:240px}
+.gm-32{width:32px;height:32px;flex:none}
+
+.chat{position:relative;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid var(--glass-line);
+  padding:12px 16px 16px;box-shadow:0 10px 30px -20px rgba(34,42,98,.35)}
+.chat-bar{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding-bottom:10px;margin-bottom:12px;
+  border-bottom:1px solid rgba(34,42,98,.08)}
+.chat-bar .muted{color:#7D84B3;font-weight:600}
+.live{width:8px;height:8px;border-radius:50%;background:#5FD3A0;box-shadow:0 0 0 3px rgba(95,211,160,.18)}
+.msg{display:flex;align-items:flex-end;gap:10px}
+.bubble{background:#fff;border:1px solid rgba(157,172,227,.45);border-radius:18px 18px 18px 6px;padding:10px 14px;
+  font-size:14px;line-height:1.45;font-weight:500;color:var(--navy);box-shadow:0 4px 14px -8px rgba(34,42,98,.3)}
+.size-chat{top:12px;bottom:auto}
+
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.traits{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.traits li{font-size:11.5px;font-weight:600;color:#4A5290;background:rgba(157,172,227,.18);border:1px solid rgba(157,172,227,.35);
+  padding:5px 10px;border-radius:999px}
+.pill{flex:none;background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:11px 20px;border-radius:999px;
+  box-shadow:0 10px 22px -12px rgba(34,42,98,.8)}
+.foot{margin-top:28px;font-size:12.5px;color:#7D84B3;font-weight:500;line-height:1.6}
+
+/* ---------- Gemma idle animations ---------- */
+.gm-float{animation:gm-float 5.2s ease-in-out infinite}
+@keyframes gm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.gm-blink{transform-box:fill-box;transform-origin:center;
+  animation:gm-blink var(--blink-dur,5.6s) var(--blink-delay,0s) infinite}
+@keyframes gm-blink{0%,91%,100%{transform:scaleY(1)}93.5%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
+.gm-glow{animation:gm-glow 6s ease-in-out infinite}
+@keyframes gm-glow{0%,100%{opacity:.78}50%{opacity:1}}
+.gm-twinkle{transform-box:fill-box;transform-origin:center;
+  animation:gm-twinkle 3.2s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.8s)}
+@keyframes gm-twinkle{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.gm-wave{transform-box:view-box;transform-origin:188px 150px;animation:gm-wave 6s ease-in-out infinite}
+@keyframes gm-wave{0%,62%,100%{transform:rotate(0)}70%{transform:rotate(-12deg)}78%{transform:rotate(5deg)}86%{transform:rotate(-8deg)}93%{transform:rotate(0)}}
+.gm-atom{transform-box:fill-box;transform-origin:center;
+  animation:gm-atom 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.6s)}
+@keyframes gm-atom{0%,100%{transform:scale(.88);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+.gm-sway{transform-box:view-box;transform-origin:120px 184px;animation:gm-sway 7s ease-in-out infinite}
+@keyframes gm-sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion: reduce){
+  .gm-float,.gm-blink,.gm-glow,.gm-twinkle,.gm-wave,.gm-atom,.gm-sway{animation:none !important}
+}
+
+@media (max-width:900px){
+  .wrap{padding:32px 16px 40px}
+  h1{font-size:32px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true">
+  <g fill="#222A62">
+    <circle cx="16" cy="4.5" r="3"/><circle cx="25.9" cy="10.2" r="2.4"/><circle cx="25.9" cy="21.8" r="3"/>
+    <circle cx="16" cy="27.5" r="2.4"/><circle cx="6.1" cy="21.8" r="3"/><circle cx="6.1" cy="10.2" r="2.4"/>
+  </g>
+  <circle cx="16" cy="16" r="4" fill="#9DACE3"/>
+</svg>Research Vault</div>
+    <span class="eyebrow">Assistant avatar · 4 directions</span>
+    <h1>Meet Gemma. <em>Pick her look.</em></h1>
+    <p class="lede">Four original takes on a light-purple, glasses-wearing guide for lab reports, vendors, deals, carts and support.
+    Each one is a hand-built SVG that holds up from a 32px chat avatar to a 240px hero, with a gentle idle blink or float.</p>
+  </header>
+  <section class="grid">
+    <article class="card" style="--blink-dur:5.6s;--blink-delay:0s">
+      <header class="card-head">
+        <span class="num">01</span>
+        <div>
+          <h2>Glow</h2>
+          <p class="persona">Bubbly lab buddy who lights up the second you ask a good question.</p>
+        </div>
+      </header>
+      <div class="stage">
+        <div class="gm gm-240"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Gemma, option 1: Glow">
+  <defs>
+    <radialGradient id="g1h_aura" cx="120" cy="134" r="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DCD0FF" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#C9B8FF" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#C9B8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g1h_body" cx="110" cy="100" r="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4EFFF"/>
+      <stop offset=".42" stop-color="#D3C5FF"/>
+      <stop offset=".8" stop-color="#B49FF6"/>
+      <stop offset="1" stop-color="#957FE6"/>
+    </radialGradient>
+    <clipPath id="g1h_mouth">
+      <path d="M98 154 C102 177 138 177 142 154 C128 160 112 160 98 154 Z"/>
+    </clipPath>
+  </defs>
+
+  <circle class="gm-glow" cx="120" cy="134" r="116" fill="url(#g1h_aura)"/>
+
+  <g class="gm-float">
+    <path d="M52 150 Q34 160 34 180" fill="none" stroke="#A994F1" stroke-width="16" stroke-linecap="round"/>
+    <g class="gm-wave">
+      <path d="M186 150 Q207 141 212 116" fill="none" stroke="#A994F1" stroke-width="16" stroke-linecap="round"/>
+    </g>
+
+    <g>
+      <path d="M98 62 L93 40 L102 27 L112 40 L111 62 Z" fill="#C9D3F5"/>
+      <path d="M102 27 L112 40 L111 62 L102 62 Z" fill="#8D9DDA"/>
+      <path d="M112 64 L107 32 L124 6 L140 30 L134 64 Z" fill="#E3E9FF"/>
+      <path d="M124 6 L140 30 L134 64 L123 64 Z" fill="#9DACE3"/>
+      <path d="M124 6 L115 30 L124 37 L140 30 Z" fill="#FFFFFF" opacity=".85"/>
+    </g>
+
+    <path d="M120 46 C166 46 194 86 198 138 C202 188 176 214 120 214 C64 214 38 188 42 138 C46 86 74 46 120 46 Z" fill="url(#g1h_body)" stroke="#9A85E8" stroke-opacity=".55" stroke-width="2.5"/>
+    <path d="M58 190 C74 208 96 214 120 214 C144 214 166 208 182 190 C164 200 144 204 120 204 C96 204 76 200 58 190 Z" fill="#8F78E2" opacity=".28"/>
+    <ellipse cx="84" cy="72" rx="15" ry="8" transform="rotate(-38 84 72)" fill="#FFFFFF" opacity=".6"/>
+    <g fill="#FFFFFF" opacity=".55">
+      <circle cx="64" cy="178" r="2"/>
+      <circle cx="176" cy="184" r="1.6"/>
+      <circle cx="184" cy="96" r="1.8"/>
+      <circle cx="150" cy="196" r="1.4"/>
+    </g>
+
+    <ellipse cx="69" cy="154" rx="12" ry="7" fill="#FF8CC6" opacity=".38"/>
+    <ellipse cx="171" cy="154" rx="12" ry="7" fill="#FF8CC6" opacity=".38"/>
+
+    <path d="M73 91 Q88 76 105 86" fill="none" stroke="#222A62" stroke-width="7" stroke-linecap="round"/>
+    <path d="M137 88 Q152 82 167 90" fill="none" stroke="#222A62" stroke-width="7" stroke-linecap="round"/>
+
+    <g class="gm-blink">
+      <ellipse cx="88" cy="121" rx="9.5" ry="12" fill="#090C1E"/>
+      <ellipse cx="152" cy="121" rx="9.5" ry="12" fill="#090C1E"/>
+      <circle cx="91.5" cy="115.5" r="4" fill="#FFFFFF"/>
+      <circle cx="155.5" cy="115.5" r="4" fill="#FFFFFF"/>
+      <circle cx="85" cy="126" r="1.8" fill="#FFFFFF"/>
+      <circle cx="149" cy="126" r="1.8" fill="#FFFFFF"/>
+    </g>
+
+    <g fill="none" stroke="#222A62" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="64" y="100" width="48" height="41" rx="16" fill="#FFFFFF" fill-opacity=".22" stroke-width="7"/>
+      <rect x="128" y="100" width="48" height="41" rx="16" fill="#FFFFFF" fill-opacity=".22" stroke-width="7"/>
+      <path d="M112 115 Q120 107 128 115" stroke-width="7"/>
+      <path d="M64 111 L46 107" stroke-width="6"/>
+      <path d="M176 111 L194 107" stroke-width="6"/>
+    </g>
+    <path d="M72 112 L80 104" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+    <path d="M136 112 L144 104" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+
+    <path d="M98 154 C102 177 138 177 142 154 C128 160 112 160 98 154 Z" fill="#222A62"/>
+    <ellipse cx="121" cy="172" rx="12" ry="6.5" fill="#F49AC1" clip-path="url(#g1h_mouth)"/>
+  </g>
+
+  <g fill="#FFFFFF">
+    <path class="gm-twinkle" style="--i:0" d="M30 58 Q30 68 40 68 Q30 68 30 78 Q30 68 20 68 Q30 68 30 58 Z"/>
+    <path class="gm-twinkle" style="--i:2" d="M212 182 Q212 189 219 189 Q212 189 212 196 Q212 189 205 189 Q212 189 212 182 Z"/>
+  </g>
+  <g fill="#9DACE3">
+    <path class="gm-twinkle" style="--i:1" d="M160 16 Q160 24 168 24 Q160 24 160 32 Q160 24 152 24 Q160 24 160 16 Z"/>
+    <path class="gm-twinkle" style="--i:3" d="M22 196 Q22 201 27 201 Q22 201 22 206 Q22 201 17 201 Q22 201 22 196 Z"/>
+  </g>
+</svg></div>
+        <span class="size">240px</span>
+      </div>
+      <div class="chat">
+        <div class="chat-bar"><span class="live"></span>Gemma <span class="muted">· Research assistant</span></div>
+        <div class="msg">
+          <div class="gm gm-32"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g1s_aura" cx="120" cy="134" r="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DCD0FF" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#C9B8FF" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#C9B8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g1s_body" cx="110" cy="100" r="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4EFFF"/>
+      <stop offset=".42" stop-color="#D3C5FF"/>
+      <stop offset=".8" stop-color="#B49FF6"/>
+      <stop offset="1" stop-color="#957FE6"/>
+    </radialGradient>
+    <clipPath id="g1s_mouth">
+      <path d="M98 154 C102 177 138 177 142 154 C128 160 112 160 98 154 Z"/>
+    </clipPath>
+  </defs>
+
+  <circle class="gm-glow" cx="120" cy="134" r="116" fill="url(#g1s_aura)"/>
+
+  <g class="gm-float">
+    <path d="M52 150 Q34 160 34 180" fill="none" stroke="#A994F1" stroke-width="16" stroke-linecap="round"/>
+    <g class="gm-wave">
+      <path d="M186 150 Q207 141 212 116" fill="none" stroke="#A994F1" stroke-width="16" stroke-linecap="round"/>
+    </g>
+
+    <g>
+      <path d="M98 62 L93 40 L102 27 L112 40 L111 62 Z" fill="#C9D3F5"/>
+      <path d="M102 27 L112 40 L111 62 L102 62 Z" fill="#8D9DDA"/>
+      <path d="M112 64 L107 32 L124 6 L140 30 L134 64 Z" fill="#E3E9FF"/>
+      <path d="M124 6 L140 30 L134 64 L123 64 Z" fill="#9DACE3"/>
+      <path d="M124 6 L115 30 L124 37 L140 30 Z" fill="#FFFFFF" opacity=".85"/>
+    </g>
+
+    <path d="M120 46 C166 46 194 86 198 138 C202 188 176 214 120 214 C64 214 38 188 42 138 C46 86 74 46 120 46 Z" fill="url(#g1s_body)" stroke="#9A85E8" stroke-opacity=".55" stroke-width="2.5"/>
+    <path d="M58 190 C74 208 96 214 120 214 C144 214 166 208 182 190 C164 200 144 204 120 204 C96 204 76 200 58 190 Z" fill="#8F78E2" opacity=".28"/>
+    <ellipse cx="84" cy="72" rx="15" ry="8" transform="rotate(-38 84 72)" fill="#FFFFFF" opacity=".6"/>
+    <g fill="#FFFFFF" opacity=".55">
+      <circle cx="64" cy="178" r="2"/>
+      <circle cx="176" cy="184" r="1.6"/>
+      <circle cx="184" cy="96" r="1.8"/>
+      <circle cx="150" cy="196" r="1.4"/>
+    </g>
+
+    <ellipse cx="69" cy="154" rx="12" ry="7" fill="#FF8CC6" opacity=".38"/>
+    <ellipse cx="171" cy="154" rx="12" ry="7" fill="#FF8CC6" opacity=".38"/>
+
+    <path d="M73 91 Q88 76 105 86" fill="none" stroke="#222A62" stroke-width="7" stroke-linecap="round"/>
+    <path d="M137 88 Q152 82 167 90" fill="none" stroke="#222A62" stroke-width="7" stroke-linecap="round"/>
+
+    <g class="gm-blink">
+      <ellipse cx="88" cy="121" rx="9.5" ry="12" fill="#090C1E"/>
+      <ellipse cx="152" cy="121" rx="9.5" ry="12" fill="#090C1E"/>
+      <circle cx="91.5" cy="115.5" r="4" fill="#FFFFFF"/>
+      <circle cx="155.5" cy="115.5" r="4" fill="#FFFFFF"/>
+      <circle cx="85" cy="126" r="1.8" fill="#FFFFFF"/>
+      <circle cx="149" cy="126" r="1.8" fill="#FFFFFF"/>
+    </g>
+
+    <g fill="none" stroke="#222A62" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="64" y="100" width="48" height="41" rx="16" fill="#FFFFFF" fill-opacity=".22" stroke-width="7"/>
+      <rect x="128" y="100" width="48" height="41" rx="16" fill="#FFFFFF" fill-opacity=".22" stroke-width="7"/>
+      <path d="M112 115 Q120 107 128 115" stroke-width="7"/>
+      <path d="M64 111 L46 107" stroke-width="6"/>
+      <path d="M176 111 L194 107" stroke-width="6"/>
+    </g>
+    <path d="M72 112 L80 104" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+    <path d="M136 112 L144 104" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+
+    <path d="M98 154 C102 177 138 177 142 154 C128 160 112 160 98 154 Z" fill="#222A62"/>
+    <ellipse cx="121" cy="172" rx="12" ry="6.5" fill="#F49AC1" clip-path="url(#g1s_mouth)"/>
+  </g>
+
+  <g fill="#FFFFFF">
+    <path class="gm-twinkle" style="--i:0" d="M30 58 Q30 68 40 68 Q30 68 30 78 Q30 68 20 68 Q30 68 30 58 Z"/>
+    <path class="gm-twinkle" style="--i:2" d="M212 182 Q212 189 219 189 Q212 189 212 196 Q212 189 205 189 Q212 189 212 182 Z"/>
+  </g>
+  <g fill="#9DACE3">
+    <path class="gm-twinkle" style="--i:1" d="M160 16 Q160 24 168 24 Q160 24 160 32 Q160 24 152 24 Q160 24 160 16 Z"/>
+    <path class="gm-twinkle" style="--i:3" d="M22 196 Q22 201 27 201 Q22 201 22 206 Q22 201 17 201 Q22 201 22 196 Z"/>
+  </g>
+</svg></div>
+          <p class="bubble">Hi, I'm Gemma. Ask me about any vendor, COA or deal.</p>
+        </div>
+        <span class="size size-chat">32px</span>
+      </div>
+      <footer class="card-foot">
+        <ul class="traits"><li>Crystal cowlick</li><li>Soft-square specs</li><li>Waves hello</li></ul>
+        <span class="pill">Choose Glow</span>
+      </footer>
+    </article>
+    <article class="card" style="--blink-dur:6.2s;--blink-delay:-0.8s">
+      <header class="card-head">
+        <span class="num">02</span>
+        <div>
+          <h2>Orbit</h2>
+          <p class="persona">Curious connector, always linking vendors, COAs and deals into one picture.</p>
+        </div>
+      </header>
+      <div class="stage">
+        <div class="gm gm-240"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Gemma, option 2: Orbit">
+  <defs>
+    <radialGradient id="g2h_bg" cx="120" cy="92" r="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#36428F"/>
+      <stop offset=".5" stop-color="#222A62"/>
+      <stop offset="1" stop-color="#090C1E"/>
+    </radialGradient>
+    <radialGradient id="g2h_halo" cx="120" cy="116" r="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B8FF" stop-opacity=".9"/>
+      <stop offset=".6" stop-color="#B9A7F5" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#B9A7F5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2h_orb" cx="98" cy="86" r="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".22" stop-color="#EAE3FF"/>
+      <stop offset=".62" stop-color="#C4B2FA"/>
+      <stop offset="1" stop-color="#8B74E3"/>
+    </radialGradient>
+    <clipPath id="g2h_mouth">
+      <path d="M103 134 C108 150 132 152 141 130 C128 139 115 139 103 134 Z"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="120" cy="120" r="118" fill="url(#g2h_bg)"/>
+  <g fill="#9DACE3">
+    <circle class="gm-twinkle" style="--i:0" cx="56" cy="50" r="2.2"/>
+    <circle class="gm-twinkle" style="--i:2" cx="182" cy="40" r="1.8"/>
+    <circle class="gm-twinkle" style="--i:1" cx="200" cy="190" r="2"/>
+    <circle class="gm-twinkle" style="--i:3" cx="36" cy="100" r="1.6"/>
+    <circle class="gm-twinkle" style="--i:4" cx="150" cy="212" r="1.6"/>
+  </g>
+
+  <g class="gm-float">
+    <circle cx="120" cy="116" r="102" fill="url(#g2h_halo)"/>
+
+    <path d="M24.9 161.7 A98 27 -14 0 1 113.5 111.8 A98 27 -14 0 1 215.1 114.3" fill="none" stroke="#9DACE3" stroke-width="4" stroke-opacity=".6"/>
+    <circle class="gm-atom" style="--i:4" cx="31.1" cy="148.4" r="7" fill="#9DACE3"/>
+    <circle class="gm-atom" style="--i:5" cx="194.1" cy="103.6" r="8" fill="#9DACE3"/>
+
+    <g transform="translate(120 116) scale(1.1) translate(-120 -116)">
+    <circle cx="120" cy="116" r="62" fill="url(#g2h_orb)"/>
+    <ellipse cx="97" cy="65" rx="9" ry="4.5" transform="rotate(-24 97 65)" fill="#FFFFFF" opacity=".85"/>
+
+    <ellipse cx="80" cy="131" rx="9" ry="5.5" fill="#FF8CC6" opacity=".4"/>
+    <ellipse cx="160" cy="127" rx="9" ry="5.5" fill="#FF8CC6" opacity=".4"/>
+
+    <path d="M80 80 Q92 68 107 76" fill="none" stroke="#222A62" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M133 82 Q147 79 160 86" fill="none" stroke="#222A62" stroke-width="6.5" stroke-linecap="round"/>
+
+    <g class="gm-blink">
+      <circle cx="100.5" cy="102" r="8" fill="#090C1E"/>
+      <circle cx="146.5" cy="102" r="8" fill="#090C1E"/>
+      <circle cx="103.5" cy="98.5" r="3" fill="#FFFFFF"/>
+      <circle cx="149.5" cy="98.5" r="3" fill="#FFFFFF"/>
+    </g>
+
+    <g fill="#FFFFFF" fill-opacity=".22" stroke="#222A62" stroke-width="7">
+      <circle cx="97" cy="104" r="17"/>
+      <circle cx="143" cy="104" r="17"/>
+    </g>
+    <path d="M114 102 Q120 96 126 102" fill="none" stroke="#222A62" stroke-width="6.5" stroke-linecap="round"/>
+
+    <path d="M103 134 C108 150 132 152 141 130 C128 139 115 139 103 134 Z" fill="#222A62"/>
+    <ellipse cx="126" cy="147" rx="9" ry="4.5" fill="#F49AC1" clip-path="url(#g2h_mouth)"/>
+    <path d="M143 126 Q147 130 145 135" fill="none" stroke="#222A62" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <path d="M215.1 114.3 A98 27 -14 0 1 126.5 164.2 A98 27 -14 0 1 24.9 161.7" fill="none" stroke="#D3DAF6" stroke-width="4.5"/>
+    <circle class="gm-atom" style="--i:0" cx="211.6" cy="124.7" r="11" fill="#FFFFFF"/>
+    <circle class="gm-atom" style="--i:1" cx="173.2" cy="148.8" r="8" fill="#9DACE3"/>
+    <circle class="gm-atom" style="--i:2" cx="93.6" cy="170.7" r="10" fill="#FFFFFF"/>
+    <circle class="gm-atom" style="--i:3" cx="36.6" cy="170.6" r="9" fill="#C9B8FF"/>
+  </g>
+</svg></div>
+        <span class="size">240px</span>
+      </div>
+      <div class="chat">
+        <div class="chat-bar"><span class="live"></span>Gemma <span class="muted">· Research assistant</span></div>
+        <div class="msg">
+          <div class="gm gm-32"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g2s_bg" cx="120" cy="92" r="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#36428F"/>
+      <stop offset=".5" stop-color="#222A62"/>
+      <stop offset="1" stop-color="#090C1E"/>
+    </radialGradient>
+    <radialGradient id="g2s_halo" cx="120" cy="116" r="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B8FF" stop-opacity=".9"/>
+      <stop offset=".6" stop-color="#B9A7F5" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#B9A7F5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2s_orb" cx="98" cy="86" r="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".22" stop-color="#EAE3FF"/>
+      <stop offset=".62" stop-color="#C4B2FA"/>
+      <stop offset="1" stop-color="#8B74E3"/>
+    </radialGradient>
+    <clipPath id="g2s_mouth">
+      <path d="M103 134 C108 150 132 152 141 130 C128 139 115 139 103 134 Z"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="120" cy="120" r="118" fill="url(#g2s_bg)"/>
+  <g fill="#9DACE3">
+    <circle class="gm-twinkle" style="--i:0" cx="56" cy="50" r="2.2"/>
+    <circle class="gm-twinkle" style="--i:2" cx="182" cy="40" r="1.8"/>
+    <circle class="gm-twinkle" style="--i:1" cx="200" cy="190" r="2"/>
+    <circle class="gm-twinkle" style="--i:3" cx="36" cy="100" r="1.6"/>
+    <circle class="gm-twinkle" style="--i:4" cx="150" cy="212" r="1.6"/>
+  </g>
+
+  <g class="gm-float">
+    <circle cx="120" cy="116" r="102" fill="url(#g2s_halo)"/>
+
+    <path d="M24.9 161.7 A98 27 -14 0 1 113.5 111.8 A98 27 -14 0 1 215.1 114.3" fill="none" stroke="#9DACE3" stroke-width="4" stroke-opacity=".6"/>
+    <circle class="gm-atom" style="--i:4" cx="31.1" cy="148.4" r="7" fill="#9DACE3"/>
+    <circle class="gm-atom" style="--i:5" cx="194.1" cy="103.6" r="8" fill="#9DACE3"/>
+
+    <g transform="translate(120 116) scale(1.1) translate(-120 -116)">
+    <circle cx="120" cy="116" r="62" fill="url(#g2s_orb)"/>
+    <ellipse cx="97" cy="65" rx="9" ry="4.5" transform="rotate(-24 97 65)" fill="#FFFFFF" opacity=".85"/>
+
+    <ellipse cx="80" cy="131" rx="9" ry="5.5" fill="#FF8CC6" opacity=".4"/>
+    <ellipse cx="160" cy="127" rx="9" ry="5.5" fill="#FF8CC6" opacity=".4"/>
+
+    <path d="M80 80 Q92 68 107 76" fill="none" stroke="#222A62" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M133 82 Q147 79 160 86" fill="none" stroke="#222A62" stroke-width="6.5" stroke-linecap="round"/>
+
+    <g class="gm-blink">
+      <circle cx="100.5" cy="102" r="8" fill="#090C1E"/>
+      <circle cx="146.5" cy="102" r="8" fill="#090C1E"/>
+      <circle cx="103.5" cy="98.5" r="3" fill="#FFFFFF"/>
+      <circle cx="149.5" cy="98.5" r="3" fill="#FFFFFF"/>
+    </g>
+
+    <g fill="#FFFFFF" fill-opacity=".22" stroke="#222A62" stroke-width="7">
+      <circle cx="97" cy="104" r="17"/>
+      <circle cx="143" cy="104" r="17"/>
+    </g>
+    <path d="M114 102 Q120 96 126 102" fill="none" stroke="#222A62" stroke-width="6.5" stroke-linecap="round"/>
+
+    <path d="M103 134 C108 150 132 152 141 130 C128 139 115 139 103 134 Z" fill="#222A62"/>
+    <ellipse cx="126" cy="147" rx="9" ry="4.5" fill="#F49AC1" clip-path="url(#g2s_mouth)"/>
+    <path d="M143 126 Q147 130 145 135" fill="none" stroke="#222A62" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <path d="M215.1 114.3 A98 27 -14 0 1 126.5 164.2 A98 27 -14 0 1 24.9 161.7" fill="none" stroke="#D3DAF6" stroke-width="4.5"/>
+    <circle class="gm-atom" style="--i:0" cx="211.6" cy="124.7" r="11" fill="#FFFFFF"/>
+    <circle class="gm-atom" style="--i:1" cx="173.2" cy="148.8" r="8" fill="#9DACE3"/>
+    <circle class="gm-atom" style="--i:2" cx="93.6" cy="170.7" r="10" fill="#FFFFFF"/>
+    <circle class="gm-atom" style="--i:3" cx="36.6" cy="170.6" r="9" fill="#C9B8FF"/>
+  </g>
+</svg></div>
+          <p class="bubble">Hi, I'm Gemma. Ask me about any vendor, COA or deal.</p>
+        </div>
+        <span class="size size-chat">32px</span>
+      </div>
+      <footer class="card-foot">
+        <ul class="traits"><li>Molecule-dot ring</li><li>Navy night badge</li><li>Side-eye grin</li></ul>
+        <span class="pill">Choose Orbit</span>
+      </footer>
+    </article>
+    <article class="card" style="--blink-dur:5.2s;--blink-delay:-2s">
+      <header class="card-head">
+        <span class="num">03</span>
+        <div>
+          <h2>Lab Partner</h2>
+          <p class="persona">Warm, sharp-eyed analyst who reads every COA so you don't have to.</p>
+        </div>
+      </header>
+      <div class="stage">
+        <div class="gm gm-240"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Gemma, option 3: Lab Partner">
+  <defs>
+    <clipPath id="g3h_clip"><circle cx="120" cy="120" r="118"/></clipPath>
+    <linearGradient id="g3h_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F4FF"/>
+      <stop offset=".55" stop-color="#E0D7FF"/>
+      <stop offset="1" stop-color="#AEBBEA"/>
+    </linearGradient>
+    <radialGradient id="g3h_glow" cx="120" cy="112" r="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#E6DDFF" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#E6DDFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3h_skin" cx="102" cy="92" r="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EAE3FF"/>
+      <stop offset=".5" stop-color="#CDBEFD"/>
+      <stop offset="1" stop-color="#A994F0"/>
+    </radialGradient>
+    <linearGradient id="g3h_coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4DEF8"/>
+    </linearGradient>
+    <clipPath id="g3h_mouth">
+      <path d="M104 148 C108 163 134 165 140 146 C128 152 114 152 104 148 Z"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="120" cy="120" r="118" fill="url(#g3h_bg)"/>
+  <g clip-path="url(#g3h_clip)">
+    <circle cx="120" cy="112" r="104" fill="url(#g3h_glow)"/>
+
+    <path d="M86 186 C100 196 140 196 154 186 L132 244 L108 244 Z" fill="#222A62"/>
+    <path d="M-6 246 C0 212 36 194 86 186 L110 246 Z" fill="url(#g3h_coat)"/>
+    <path d="M246 246 C240 212 204 194 154 186 L130 246 Z" fill="url(#g3h_coat)"/>
+    <g fill="none" stroke="#CFC6EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M88 190 L103 222 L94 244"/>
+      <path d="M152 190 L137 222 L146 244"/>
+    </g>
+    <g transform="translate(76 214)">
+      <circle r="11" fill="#FFFFFF" stroke="#CFC6EE" stroke-width="2"/>
+      <g fill="#222A62">
+        <circle cx="0" cy="-6.5" r="2.4"/>
+        <circle cx="5.6" cy="-3.25" r="2"/>
+        <circle cx="5.6" cy="3.25" r="2.4"/>
+        <circle cx="0" cy="6.5" r="2"/>
+        <circle cx="-5.6" cy="3.25" r="2.4"/>
+        <circle cx="-5.6" cy="-3.25" r="2"/>
+      </g>
+      <circle r="2.2" fill="#9DACE3"/>
+    </g>
+
+    <rect x="104" y="158" width="32" height="40" rx="12" fill="#AE99F1"/>
+    <path d="M104 170 Q120 186 136 170 L136 180 Q120 192 104 180 Z" fill="#8E78DE" opacity=".45"/>
+
+    <g class="gm-sway">
+      <g transform="translate(132 40) rotate(28)">
+        <rect x="-46" y="-4.5" width="7" height="9" rx="2" fill="#F4A3C4"/>
+        <rect x="-40" y="-4.5" width="5" height="9" fill="#D7DDF2"/>
+        <rect x="-35" y="-4.5" width="57" height="9" fill="#9DACE3"/>
+        <path d="M22 -4.5 L35 0 L22 4.5 Z" fill="#F6DDB8"/>
+        <path d="M30.5 -1.6 L35 0 L30.5 1.6 Z" fill="#222A62"/>
+      </g>
+      <circle cx="132" cy="40" r="22" fill="#222A62"/>
+      <path d="M116 36 Q130 25 147 34" fill="none" stroke="#3E4A98" stroke-width="3.5" stroke-linecap="round"/>
+
+      <circle cx="64" cy="122" r="11" fill="#B5A1F4"/>
+      <circle cx="176" cy="122" r="11" fill="#B5A1F4"/>
+      <circle cx="63" cy="137" r="3.6" fill="#9DACE3"/>
+      <circle cx="177" cy="137" r="3.6" fill="#9DACE3"/>
+
+      <path d="M120 58 C154 58 178 82 178 118 C178 154 152 182 120 182 C88 182 62 154 62 118 C62 82 86 58 120 58 Z" fill="url(#g3h_skin)"/>
+
+      <path d="M60 114 C56 72 84 48 120 48 C156 48 186 72 180 112 C176 98 170 88 160 82 C150 76 136 72 126 72 C116 70 104 67 98 66 C92 70 86 72 80 76 C72 82 66 90 62 100 C61 105 60 110 60 114 Z" fill="#222A62"/>
+      <path d="M84 62 C100 54 122 52 142 57" fill="none" stroke="#6F7FCB" stroke-width="4.5" stroke-linecap="round" opacity=".85"/>
+      <path d="M152 78 C162 84 168 94 166 106" fill="none" stroke="#222A62" stroke-width="5" stroke-linecap="round"/>
+
+      <ellipse cx="80" cy="141" rx="10" ry="6" fill="#FF8CC6" opacity=".38"/>
+      <ellipse cx="160" cy="141" rx="10" ry="6" fill="#FF8CC6" opacity=".38"/>
+
+      <path d="M79 96 Q92 85 106 91" fill="none" stroke="#222A62" stroke-width="6" stroke-linecap="round"/>
+      <path d="M134 94 Q148 90 161 96" fill="none" stroke="#222A62" stroke-width="6" stroke-linecap="round"/>
+
+      <g class="gm-blink">
+        <ellipse cx="95" cy="118" rx="7" ry="8.5" fill="#090C1E"/>
+        <ellipse cx="145" cy="118" rx="7" ry="8.5" fill="#090C1E"/>
+        <circle cx="97.5" cy="114.5" r="2.8" fill="#FFFFFF"/>
+        <circle cx="147.5" cy="114.5" r="2.8" fill="#FFFFFF"/>
+      </g>
+
+      <g fill="#FFFFFF" fill-opacity=".2" stroke="#222A62" stroke-width="5" stroke-linejoin="round">
+        <path d="M72 110 C72 102 78 100 86 101 L106 103 C113 104 116 108 115 114 C113 126 106 132 95 132 C82 132 74 124 72 110 Z"/>
+        <path d="M168 110 C168 102 162 100 154 101 L134 103 C127 104 124 108 125 114 C127 126 134 132 145 132 C158 132 166 124 168 110 Z"/>
+      </g>
+      <g fill="none" stroke="#222A62" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M66 97 C70 103 76 101 86 101 L106 103 C112 104 115 107 115 112" stroke-width="8"/>
+        <path d="M174 97 C170 103 164 101 154 101 L134 103 C128 104 125 107 125 112" stroke-width="8"/>
+        <path d="M115 110 Q120 106 125 110" stroke-width="5"/>
+      </g>
+
+      <path d="M119 127 Q124 133 118 137" fill="none" stroke="#8D77DD" stroke-width="3" stroke-linecap="round"/>
+      <path d="M104 148 C108 163 134 165 140 146 C128 152 114 152 104 148 Z" fill="#222A62"/>
+      <ellipse cx="124" cy="160" rx="9" ry="4.5" fill="#F49AC1" clip-path="url(#g3h_mouth)"/>
+    </g>
+  </g>
+</svg></div>
+        <span class="size">240px</span>
+      </div>
+      <div class="chat">
+        <div class="chat-bar"><span class="live"></span>Gemma <span class="muted">· Research assistant</span></div>
+        <div class="msg">
+          <div class="gm gm-32"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="g3s_clip"><circle cx="120" cy="120" r="118"/></clipPath>
+    <linearGradient id="g3s_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F4FF"/>
+      <stop offset=".55" stop-color="#E0D7FF"/>
+      <stop offset="1" stop-color="#AEBBEA"/>
+    </linearGradient>
+    <radialGradient id="g3s_glow" cx="120" cy="112" r="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#E6DDFF" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#E6DDFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3s_skin" cx="102" cy="92" r="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EAE3FF"/>
+      <stop offset=".5" stop-color="#CDBEFD"/>
+      <stop offset="1" stop-color="#A994F0"/>
+    </radialGradient>
+    <linearGradient id="g3s_coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4DEF8"/>
+    </linearGradient>
+    <clipPath id="g3s_mouth">
+      <path d="M104 148 C108 163 134 165 140 146 C128 152 114 152 104 148 Z"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="120" cy="120" r="118" fill="url(#g3s_bg)"/>
+  <g clip-path="url(#g3s_clip)">
+    <circle cx="120" cy="112" r="104" fill="url(#g3s_glow)"/>
+
+    <path d="M86 186 C100 196 140 196 154 186 L132 244 L108 244 Z" fill="#222A62"/>
+    <path d="M-6 246 C0 212 36 194 86 186 L110 246 Z" fill="url(#g3s_coat)"/>
+    <path d="M246 246 C240 212 204 194 154 186 L130 246 Z" fill="url(#g3s_coat)"/>
+    <g fill="none" stroke="#CFC6EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M88 190 L103 222 L94 244"/>
+      <path d="M152 190 L137 222 L146 244"/>
+    </g>
+    <g transform="translate(76 214)">
+      <circle r="11" fill="#FFFFFF" stroke="#CFC6EE" stroke-width="2"/>
+      <g fill="#222A62">
+        <circle cx="0" cy="-6.5" r="2.4"/>
+        <circle cx="5.6" cy="-3.25" r="2"/>
+        <circle cx="5.6" cy="3.25" r="2.4"/>
+        <circle cx="0" cy="6.5" r="2"/>
+        <circle cx="-5.6" cy="3.25" r="2.4"/>
+        <circle cx="-5.6" cy="-3.25" r="2"/>
+      </g>
+      <circle r="2.2" fill="#9DACE3"/>
+    </g>
+
+    <rect x="104" y="158" width="32" height="40" rx="12" fill="#AE99F1"/>
+    <path d="M104 170 Q120 186 136 170 L136 180 Q120 192 104 180 Z" fill="#8E78DE" opacity=".45"/>
+
+    <g class="gm-sway">
+      <g transform="translate(132 40) rotate(28)">
+        <rect x="-46" y="-4.5" width="7" height="9" rx="2" fill="#F4A3C4"/>
+        <rect x="-40" y="-4.5" width="5" height="9" fill="#D7DDF2"/>
+        <rect x="-35" y="-4.5" width="57" height="9" fill="#9DACE3"/>
+        <path d="M22 -4.5 L35 0 L22 4.5 Z" fill="#F6DDB8"/>
+        <path d="M30.5 -1.6 L35 0 L30.5 1.6 Z" fill="#222A62"/>
+      </g>
+      <circle cx="132" cy="40" r="22" fill="#222A62"/>
+      <path d="M116 36 Q130 25 147 34" fill="none" stroke="#3E4A98" stroke-width="3.5" stroke-linecap="round"/>
+
+      <circle cx="64" cy="122" r="11" fill="#B5A1F4"/>
+      <circle cx="176" cy="122" r="11" fill="#B5A1F4"/>
+      <circle cx="63" cy="137" r="3.6" fill="#9DACE3"/>
+      <circle cx="177" cy="137" r="3.6" fill="#9DACE3"/>
+
+      <path d="M120 58 C154 58 178 82 178 118 C178 154 152 182 120 182 C88 182 62 154 62 118 C62 82 86 58 120 58 Z" fill="url(#g3s_skin)"/>
+
+      <path d="M60 114 C56 72 84 48 120 48 C156 48 186 72 180 112 C176 98 170 88 160 82 C150 76 136 72 126 72 C116 70 104 67 98 66 C92 70 86 72 80 76 C72 82 66 90 62 100 C61 105 60 110 60 114 Z" fill="#222A62"/>
+      <path d="M84 62 C100 54 122 52 142 57" fill="none" stroke="#6F7FCB" stroke-width="4.5" stroke-linecap="round" opacity=".85"/>
+      <path d="M152 78 C162 84 168 94 166 106" fill="none" stroke="#222A62" stroke-width="5" stroke-linecap="round"/>
+
+      <ellipse cx="80" cy="141" rx="10" ry="6" fill="#FF8CC6" opacity=".38"/>
+      <ellipse cx="160" cy="141" rx="10" ry="6" fill="#FF8CC6" opacity=".38"/>
+
+      <path d="M79 96 Q92 85 106 91" fill="none" stroke="#222A62" stroke-width="6" stroke-linecap="round"/>
+      <path d="M134 94 Q148 90 161 96" fill="none" stroke="#222A62" stroke-width="6" stroke-linecap="round"/>
+
+      <g class="gm-blink">
+        <ellipse cx="95" cy="118" rx="7" ry="8.5" fill="#090C1E"/>
+        <ellipse cx="145" cy="118" rx="7" ry="8.5" fill="#090C1E"/>
+        <circle cx="97.5" cy="114.5" r="2.8" fill="#FFFFFF"/>
+        <circle cx="147.5" cy="114.5" r="2.8" fill="#FFFFFF"/>
+      </g>
+
+      <g fill="#FFFFFF" fill-opacity=".2" stroke="#222A62" stroke-width="5" stroke-linejoin="round">
+        <path d="M72 110 C72 102 78 100 86 101 L106 103 C113 104 116 108 115 114 C113 126 106 132 95 132 C82 132 74 124 72 110 Z"/>
+        <path d="M168 110 C168 102 162 100 154 101 L134 103 C127 104 124 108 125 114 C127 126 134 132 145 132 C158 132 166 124 168 110 Z"/>
+      </g>
+      <g fill="none" stroke="#222A62" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M66 97 C70 103 76 101 86 101 L106 103 C112 104 115 107 115 112" stroke-width="8"/>
+        <path d="M174 97 C170 103 164 101 154 101 L134 103 C128 104 125 107 125 112" stroke-width="8"/>
+        <path d="M115 110 Q120 106 125 110" stroke-width="5"/>
+      </g>
+
+      <path d="M119 127 Q124 133 118 137" fill="none" stroke="#8D77DD" stroke-width="3" stroke-linecap="round"/>
+      <path d="M104 148 C108 163 134 165 140 146 C128 152 114 152 104 148 Z" fill="#222A62"/>
+      <ellipse cx="124" cy="160" rx="9" ry="4.5" fill="#F49AC1" clip-path="url(#g3s_mouth)"/>
+    </g>
+  </g>
+</svg></div>
+          <p class="bubble">Hi, I'm Gemma. Ask me about any vendor, COA or deal.</p>
+        </div>
+        <span class="size size-chat">32px</span>
+      </div>
+      <footer class="card-foot">
+        <ul class="traits"><li>Pencil-pinned bun</li><li>Cat-eye frames</li><li>Lab coat + pin</li></ul>
+        <span class="pill">Choose Lab Partner</span>
+      </footer>
+    </article>
+    <article class="card" style="--blink-dur:4.8s;--blink-delay:-1s">
+      <header class="card-head">
+        <span class="num">04</span>
+        <div>
+          <h2>Facet</h2>
+          <p class="persona">Crisp and clever: the shortest route to the right answer.</p>
+        </div>
+      </header>
+      <div class="stage">
+        <div class="gm gm-240"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Gemma, option 4: Facet">
+  <defs>
+    <linearGradient id="g4h_fill" x1="44" y1="20" x2="196" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8E1FF"/>
+      <stop offset=".5" stop-color="#C2B0F8"/>
+      <stop offset="1" stop-color="#9C87EB"/>
+    </linearGradient>
+  </defs>
+
+  <g class="gm-float">
+    <polygon points="120,26 201.4,73 201.4,167 120,214 38.6,167 38.6,73" fill="url(#g4h_fill)" stroke="url(#g4h_fill)" stroke-width="24" stroke-linejoin="round"/>
+    <polygon points="120,26 38.6,73 120,120" fill="#FFFFFF" opacity=".3"/>
+    <polygon points="120,26 201.4,73 120,120" fill="#FFFFFF" opacity=".12"/>
+    <polygon points="38.6,167 120,214 120,120" fill="#6E58CF" opacity=".1"/>
+    <polygon points="201.4,167 120,214 120,120" fill="#6E58CF" opacity=".18"/>
+
+    <g class="gm-blink">
+      <circle cx="88" cy="126" r="9" fill="#090C1E"/>
+      <circle cx="152" cy="126" r="9" fill="#090C1E"/>
+      <circle cx="91" cy="122.5" r="3" fill="#FFFFFF"/>
+      <circle cx="155" cy="122.5" r="3" fill="#FFFFFF"/>
+    </g>
+
+    <g fill="#FFFFFF" fill-opacity=".2" stroke="#222A62" stroke-width="11">
+      <circle cx="88" cy="124" r="25"/>
+      <circle cx="152" cy="124" r="25"/>
+    </g>
+    <path d="M113 120 Q120 111 127 120" fill="none" stroke="#222A62" stroke-width="10" stroke-linecap="round"/>
+
+    <ellipse cx="66" cy="162" rx="11" ry="6.5" fill="#FF8CC6" opacity=".4"/>
+    <ellipse cx="174" cy="162" rx="11" ry="6.5" fill="#FF8CC6" opacity=".4"/>
+
+    <path d="M100 163 Q122 181 143 160" fill="none" stroke="#222A62" stroke-width="10" stroke-linecap="round"/>
+
+    <path class="gm-twinkle" style="--i:0" d="M180 42 Q180 56 194 56 Q180 56 180 70 Q180 56 166 56 Q180 56 180 42 Z" fill="#FFFFFF"/>
+  </g>
+</svg></div>
+        <span class="size">240px</span>
+      </div>
+      <div class="chat">
+        <div class="chat-bar"><span class="live"></span>Gemma <span class="muted">· Research assistant</span></div>
+        <div class="msg">
+          <div class="gm gm-32"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g4s_fill" x1="44" y1="20" x2="196" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8E1FF"/>
+      <stop offset=".5" stop-color="#C2B0F8"/>
+      <stop offset="1" stop-color="#9C87EB"/>
+    </linearGradient>
+  </defs>
+
+  <g class="gm-float">
+    <polygon points="120,26 201.4,73 201.4,167 120,214 38.6,167 38.6,73" fill="url(#g4s_fill)" stroke="url(#g4s_fill)" stroke-width="24" stroke-linejoin="round"/>
+    <polygon points="120,26 38.6,73 120,120" fill="#FFFFFF" opacity=".3"/>
+    <polygon points="120,26 201.4,73 120,120" fill="#FFFFFF" opacity=".12"/>
+    <polygon points="38.6,167 120,214 120,120" fill="#6E58CF" opacity=".1"/>
+    <polygon points="201.4,167 120,214 120,120" fill="#6E58CF" opacity=".18"/>
+
+    <g class="gm-blink">
+      <circle cx="88" cy="126" r="9" fill="#090C1E"/>
+      <circle cx="152" cy="126" r="9" fill="#090C1E"/>
+      <circle cx="91" cy="122.5" r="3" fill="#FFFFFF"/>
+      <circle cx="155" cy="122.5" r="3" fill="#FFFFFF"/>
+    </g>
+
+    <g fill="#FFFFFF" fill-opacity=".2" stroke="#222A62" stroke-width="11">
+      <circle cx="88" cy="124" r="25"/>
+      <circle cx="152" cy="124" r="25"/>
+    </g>
+    <path d="M113 120 Q120 111 127 120" fill="none" stroke="#222A62" stroke-width="10" stroke-linecap="round"/>
+
+    <ellipse cx="66" cy="162" rx="11" ry="6.5" fill="#FF8CC6" opacity=".4"/>
+    <ellipse cx="174" cy="162" rx="11" ry="6.5" fill="#FF8CC6" opacity=".4"/>
+
+    <path d="M100 163 Q122 181 143 160" fill="none" stroke="#222A62" stroke-width="10" stroke-linecap="round"/>
+
+    <path class="gm-twinkle" style="--i:0" d="M180 42 Q180 56 194 56 Q180 56 180 70 Q180 56 166 56 Q180 56 180 42 Z" fill="#FFFFFF"/>
+  </g>
+</svg></div>
+          <p class="bubble">Hi, I'm Gemma. Ask me about any vendor, COA or deal.</p>
+        </div>
+        <span class="size size-chat">32px</span>
+      </div>
+      <footer class="card-foot">
+        <ul class="traits"><li>Cut-gem hexagon</li><li>Specs-and-smile face</li><li>Scales to a favicon</li></ul>
+        <span class="pill">Choose Facet</span>
+      </footer>
+    </article>
+  </section>
+  <p class="foot">Gemma lilac #C2B0F8 · Periwinkle #9DACE3 · Navy #222A62 · Ink #090C1E · Montserrat.
+  Animations switch off automatically for visitors who prefer reduced motion.</p>
+</main>
+</body>
+</html>

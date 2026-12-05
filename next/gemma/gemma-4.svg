@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Gemma, option 4: Facet">
+  <!-- Gemma option 4 "Facet": a cut-gem hexagon mark with a specs-and-smile face.
+       Animation hooks (styled by the host page): gm-float, gm-blink, gm-twinkle -->
+  <defs>
+    <linearGradient id="g4_fill" x1="44" y1="20" x2="196" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8E1FF"/>
+      <stop offset=".5" stop-color="#C2B0F8"/>
+      <stop offset="1" stop-color="#9C87EB"/>
+    </linearGradient>
+  </defs>
+
+  <g class="gm-float">
+    <!-- gem body: hexagon with rounded corners -->
+    <polygon points="120,26 201.4,73 201.4,167 120,214 38.6,167 38.6,73" fill="url(#g4_fill)" stroke="url(#g4_fill)" stroke-width="24" stroke-linejoin="round"/>
+    <!-- facets -->
+    <polygon points="120,26 38.6,73 120,120" fill="#FFFFFF" opacity=".3"/>
+    <polygon points="120,26 201.4,73 120,120" fill="#FFFFFF" opacity=".12"/>
+    <polygon points="38.6,167 120,214 120,120" fill="#6E58CF" opacity=".1"/>
+    <polygon points="201.4,167 120,214 120,120" fill="#6E58CF" opacity=".18"/>
+
+    <!-- eyes -->
+    <g class="gm-blink">
+      <circle cx="88" cy="126" r="9" fill="#090C1E"/>
+      <circle cx="152" cy="126" r="9" fill="#090C1E"/>
+      <circle cx="91" cy="122.5" r="3" fill="#FFFFFF"/>
+      <circle cx="155" cy="122.5" r="3" fill="#FFFFFF"/>
+    </g>
+
+    <!-- specs -->
+    <g fill="#FFFFFF" fill-opacity=".2" stroke="#222A62" stroke-width="11">
+      <circle cx="88" cy="124" r="25"/>
+      <circle cx="152" cy="124" r="25"/>
+    </g>
+    <path d="M113 120 Q120 111 127 120" fill="none" stroke="#222A62" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- cheeks -->
+    <ellipse cx="66" cy="162" rx="11" ry="6.5" fill="#FF8CC6" opacity=".4"/>
+    <ellipse cx="174" cy="162" rx="11" ry="6.5" fill="#FF8CC6" opacity=".4"/>
+
+    <!-- smile, a touch lopsided -->
+    <path d="M100 163 Q122 181 143 160" fill="none" stroke="#222A62" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- glint -->
+    <path class="gm-twinkle" style="--i:0" d="M180 42 Q180 56 194 56 Q180 56 180 70 Q180 56 166 56 Q180 56 180 42 Z" fill="#FFFFFF"/>
+  </g>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Gemma, option 2: Orbit">
+  <!-- Gemma option 2 "Orbit": a glowing lilac orb inside a ring of molecule dots, on a navy night badge.
+       Animation hooks (styled by the host page): gm-float, gm-blink, gm-atom, gm-twinkle -->
+  <defs>
+    <radialGradient id="g2_bg" cx="120" cy="92" r="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#36428F"/>
+      <stop offset=".5" stop-color="#222A62"/>
+      <stop offset="1" stop-color="#090C1E"/>
+    </radialGradient>
+    <radialGradient id="g2_halo" cx="120" cy="116" r="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B8FF" stop-opacity=".9"/>
+      <stop offset=".6" stop-color="#B9A7F5" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#B9A7F5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2_orb" cx="98" cy="86" r="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".22" stop-color="#EAE3FF"/>
+      <stop offset=".62" stop-color="#C4B2FA"/>
+      <stop offset="1" stop-color="#8B74E3"/>
+    </radialGradient>
+    <clipPath id="g2_mouth">
+      <path d="M103 134 C108 150 132 152 141 130 C128 139 115 139 103 134 Z"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="120" cy="120" r="118" fill="url(#g2_bg)"/>
+  <g fill="#9DACE3">
+    <circle class="gm-twinkle" style="--i:0" cx="56" cy="50" r="2.2"/>
+    <circle class="gm-twinkle" style="--i:2" cx="182" cy="40" r="1.8"/>
+    <circle class="gm-twinkle" style="--i:1" cx="200" cy="190" r="2"/>
+    <circle class="gm-twinkle" style="--i:3" cx="36" cy="100" r="1.6"/>
+    <circle class="gm-twinkle" style="--i:4" cx="150" cy="212" r="1.6"/>
+  </g>
+
+  <g class="gm-float">
+    <circle cx="120" cy="116" r="102" fill="url(#g2_halo)"/>
+
+    <!-- ring, back half -->
+    <path d="M24.9 161.7 A98 27 -14 0 1 113.5 111.8 A98 27 -14 0 1 215.1 114.3" fill="none" stroke="#9DACE3" stroke-width="4" stroke-opacity=".6"/>
+    <circle class="gm-atom" style="--i:4" cx="31.1" cy="148.4" r="7" fill="#9DACE3"/>
+    <circle class="gm-atom" style="--i:5" cx="194.1" cy="103.6" r="8" fill="#9DACE3"/>
+
+    <!-- orb + face, drawn at 1.1x so the face carries at 32px -->
+    <g transform="translate(120 116) scale(1.1) translate(-120 -116)">
+    <!-- orb -->
+    <circle cx="120" cy="116" r="62" fill="url(#g2_orb)"/>
+    <ellipse cx="97" cy="65" rx="9" ry="4.5" transform="rotate(-24 97 65)" fill="#FFFFFF" opacity=".85"/>
+
+    <!-- cheeks -->
+    <ellipse cx="80" cy="131" rx="9" ry="5.5" fill="#FF8CC6" opacity=".4"/>
+    <ellipse cx="160" cy="127" rx="9" ry="5.5" fill="#FF8CC6" opacity=".4"/>
+
+    <!-- brows: one hiked up in curiosity -->
+    <path d="M80 80 Q92 68 107 76" fill="none" stroke="#222A62" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M133 82 Q147 79 160 86" fill="none" stroke="#222A62" stroke-width="6.5" stroke-linecap="round"/>
+
+    <!-- eyes glancing up and to the side -->
+    <g class="gm-blink">
+      <circle cx="100.5" cy="102" r="8" fill="#090C1E"/>
+      <circle cx="146.5" cy="102" r="8" fill="#090C1E"/>
+      <circle cx="103.5" cy="98.5" r="3" fill="#FFFFFF"/>
+      <circle cx="149.5" cy="98.5" r="3" fill="#FFFFFF"/>
+    </g>
+
+    <!-- round specs -->
+    <g fill="#FFFFFF" fill-opacity=".22" stroke="#222A62" stroke-width="7">
+      <circle cx="97" cy="104" r="17"/>
+      <circle cx="143" cy="104" r="17"/>
+    </g>
+    <path d="M114 102 Q120 96 126 102" fill="none" stroke="#222A62" stroke-width="6.5" stroke-linecap="round"/>
+
+    <!-- lopsided grin with a dimple -->
+    <path d="M103 134 C108 150 132 152 141 130 C128 139 115 139 103 134 Z" fill="#222A62"/>
+    <ellipse cx="126" cy="147" rx="9" ry="4.5" fill="#F49AC1" clip-path="url(#g2_mouth)"/>
+    <path d="M143 126 Q147 130 145 135" fill="none" stroke="#222A62" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- ring, front half -->
+    <path d="M215.1 114.3 A98 27 -14 0 1 126.5 164.2 A98 27 -14 0 1 24.9 161.7" fill="none" stroke="#D3DAF6" stroke-width="4.5"/>
+    <circle class="gm-atom" style="--i:0" cx="211.6" cy="124.7" r="11" fill="#FFFFFF"/>
+    <circle class="gm-atom" style="--i:1" cx="173.2" cy="148.8" r="8" fill="#9DACE3"/>
+    <circle class="gm-atom" style="--i:2" cx="93.6" cy="170.7" r="10" fill="#FFFFFF"/>
+    <circle class="gm-atom" style="--i:3" cx="36.6" cy="170.6" r="9" fill="#C9B8FF"/>
+  </g>
+</svg>

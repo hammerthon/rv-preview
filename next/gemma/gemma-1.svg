@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Gemma, option 1: Glow">
+  <!-- Gemma option 1 "Glow": a glowing gumdrop with a crystal cowlick and soft-square specs.
+       Animation hooks (styled by the host page): gm-glow, gm-float, gm-wave, gm-blink, gm-twinkle -->
+  <defs>
+    <radialGradient id="g1_aura" cx="120" cy="134" r="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DCD0FF" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#C9B8FF" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#C9B8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g1_body" cx="110" cy="100" r="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4EFFF"/>
+      <stop offset=".42" stop-color="#D3C5FF"/>
+      <stop offset=".8" stop-color="#B49FF6"/>
+      <stop offset="1" stop-color="#957FE6"/>
+    </radialGradient>
+    <clipPath id="g1_mouth">
+      <path d="M98 154 C102 177 138 177 142 154 C128 160 112 160 98 154 Z"/>
+    </clipPath>
+  </defs>
+
+  <circle class="gm-glow" cx="120" cy="134" r="116" fill="url(#g1_aura)"/>
+
+  <g class="gm-float">
+    <!-- arms (behind body) -->
+    <path d="M52 150 Q34 160 34 180" fill="none" stroke="#A994F1" stroke-width="16" stroke-linecap="round"/>
+    <g class="gm-wave">
+      <path d="M186 150 Q207 141 212 116" fill="none" stroke="#A994F1" stroke-width="16" stroke-linecap="round"/>
+    </g>
+
+    <!-- crystal cowlick (tucked behind the head) -->
+    <g>
+      <path d="M98 62 L93 40 L102 27 L112 40 L111 62 Z" fill="#C9D3F5"/>
+      <path d="M102 27 L112 40 L111 62 L102 62 Z" fill="#8D9DDA"/>
+      <path d="M112 64 L107 32 L124 6 L140 30 L134 64 Z" fill="#E3E9FF"/>
+      <path d="M124 6 L140 30 L134 64 L123 64 Z" fill="#9DACE3"/>
+      <path d="M124 6 L115 30 L124 37 L140 30 Z" fill="#FFFFFF" opacity=".85"/>
+    </g>
+
+    <!-- body -->
+    <path d="M120 46 C166 46 194 86 198 138 C202 188 176 214 120 214 C64 214 38 188 42 138 C46 86 74 46 120 46 Z" fill="url(#g1_body)" stroke="#9A85E8" stroke-opacity=".55" stroke-width="2.5"/>
+    <path d="M58 190 C74 208 96 214 120 214 C144 214 166 208 182 190 C164 200 144 204 120 204 C96 204 76 200 58 190 Z" fill="#8F78E2" opacity=".28"/>
+    <ellipse cx="84" cy="72" rx="15" ry="8" transform="rotate(-38 84 72)" fill="#FFFFFF" opacity=".6"/>
+    <g fill="#FFFFFF" opacity=".55">
+      <circle cx="64" cy="178" r="2"/>
+      <circle cx="176" cy="184" r="1.6"/>
+      <circle cx="184" cy="96" r="1.8"/>
+      <circle cx="150" cy="196" r="1.4"/>
+    </g>
+
+    <!-- cheeks -->
+    <ellipse cx="69" cy="154" rx="12" ry="7" fill="#FF8CC6" opacity=".38"/>
+    <ellipse cx="171" cy="154" rx="12" ry="7" fill="#FF8CC6" opacity=".38"/>
+
+    <!-- brows: left one arched up, right one relaxed -->
+    <path d="M73 91 Q88 76 105 86" fill="none" stroke="#222A62" stroke-width="7" stroke-linecap="round"/>
+    <path d="M137 88 Q152 82 167 90" fill="none" stroke="#222A62" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- eyes -->
+    <g class="gm-blink">
+      <ellipse cx="88" cy="121" rx="9.5" ry="12" fill="#090C1E"/>
+      <ellipse cx="152" cy="121" rx="9.5" ry="12" fill="#090C1E"/>
+      <circle cx="91.5" cy="115.5" r="4" fill="#FFFFFF"/>
+      <circle cx="155.5" cy="115.5" r="4" fill="#FFFFFF"/>
+      <circle cx="85" cy="126" r="1.8" fill="#FFFFFF"/>
+      <circle cx="149" cy="126" r="1.8" fill="#FFFFFF"/>
+    </g>
+
+    <!-- soft-square specs -->
+    <g fill="none" stroke="#222A62" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="64" y="100" width="48" height="41" rx="16" fill="#FFFFFF" fill-opacity=".22" stroke-width="7"/>
+      <rect x="128" y="100" width="48" height="41" rx="16" fill="#FFFFFF" fill-opacity=".22" stroke-width="7"/>
+      <path d="M112 115 Q120 107 128 115" stroke-width="7"/>
+      <path d="M64 111 L46 107" stroke-width="6"/>
+      <path d="M176 111 L194 107" stroke-width="6"/>
+    </g>
+    <path d="M72 112 L80 104" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+    <path d="M136 112 L144 104" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+
+    <!-- big open smile -->
+    <path d="M98 154 C102 177 138 177 142 154 C128 160 112 160 98 154 Z" fill="#222A62"/>
+    <ellipse cx="121" cy="172" rx="12" ry="6.5" fill="#F49AC1" clip-path="url(#g1_mouth)"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#FFFFFF">
+    <path class="gm-twinkle" style="--i:0" d="M30 58 Q30 68 40 68 Q30 68 30 78 Q30 68 20 68 Q30 68 30 58 Z"/>
+    <path class="gm-twinkle" style="--i:2" d="M212 182 Q212 189 219 189 Q212 189 212 196 Q212 189 205 189 Q212 189 212 182 Z"/>
+  </g>
+  <g fill="#9DACE3">
+    <path class="gm-twinkle" style="--i:1" d="M160 16 Q160 24 168 24 Q160 24 160 32 Q160 24 152 24 Q160 24 160 16 Z"/>
+    <path class="gm-twinkle" style="--i:3" d="M22 196 Q22 201 27 201 Q22 201 22 206 Q22 201 17 201 Q22 201 22 196 Z"/>
+  </g>
+</svg>
